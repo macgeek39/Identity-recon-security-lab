@@ -3,14 +3,14 @@
 **Author:** Taiwei Ko  
 **Focus:** Microsoft Entra ID · Identity security · Privileged access · OAuth and token risks · Identity Governance · Microsoft Sentinel  
 **Environment:** Personally controlled, authorized Microsoft Entra training tenant with synthetic identities; **not production**  
-**Status:** In progress — Checkpoints 2–7 documented  
-**Last updated:** November 13, 2026
+**Status:** Checkpoints 2–7 documented · Checkpoint 8 next  
+**Last updated:** December 1, 2026
 
 ## Project overview
 
 Identity Recon is my hands-on IAM engineering and security assessment portfolio. The project follows an identity attack and defense lifecycle: **build monitoring, prepare assessment tooling, examine initial access, assess identity compromise and persistence, and implement identity governance controls**.
 
-I document the engineering problem, my implementation, what the lab results actually demonstrate, gaps that remain untested, and controls an IAM engineer or architect would recommend. The repository is organized around technical reports, executive security updates, and supporting evidence—not reproduced course instructions.
+I document the engineering problem, my implementation, what the lab results actually demonstrate, gaps that remain untested, and controls an IAM engineer or architect would recommend. The repository is organized around **one technical report per checkpoint** and supporting evidence—not reproduced course instructions.
 
 > **Evidence standard:** **Validated** means a specific outcome is supported by an artifact reviewed for the relevant claim. **Completed (self-reported)** means I performed a lab exercise but did not supply independently reviewed execution evidence. **Configured / partially validated** means a control was created but successful end-to-end operation has not yet been shown. Findings here apply only to an authorized learning environment.
 
@@ -41,16 +41,16 @@ flowchart LR
 
 | Checkpoint | Engineering work | Evidence / outcome | Reports |
 |---|---|---|---|
-| **02 — Range Setup** | Created Entra lab environment, Log Analytics workspace, Sentinel integration, and diagnostic routing | **Validated ingestion:** 122 sign-in and 29 audit events in the queried 24-hour window on Nov. 8, 2026 | [Technical](reports/2026-11-08-checkpoint-02-technical.md) · [CISO](reports/2026-11-08-checkpoint-02-ciso.md) |
+| **02 — Range Setup** | Created Entra lab environment, Log Analytics workspace, Sentinel integration, and diagnostic routing | **Validated ingestion:** 122 sign-in and 29 audit events in the queried 24-hour window on Nov. 8, 2026 | [Technical](reports/2026-11-08-checkpoint-02-technical.md) |
 | **03 — Attack Box Build** | Set up VMware Ubuntu VM; installed Docker, Azure CLI, ROADrecon, AzureHound and BloodHound | **Setup completed (self-reported)**; screenshots intentionally omitted; tool operation not independently audited | [Technical](reports/2026-11-08-checkpoint-03-technical.md) |
-| **04 — Recon & Initial Access** | Seeded 10 synthetic identities; examined unauthenticated tenant discovery, password spraying and a fictional leaked-credential/credential-stuffing scenario | **Exercises documented:** exact login outcomes and defender detections not independently validated | [Technical](reports/2026-11-08-checkpoint-04-technical.md) · [Executive](reports/2026-11-08-checkpoint-04-executive.md) |
-| **05 — Post-Exploitation** | Used ROADrecon for authenticated enumeration; simulated device-code phishing; reported bearer-token reuse for scoped Graph access | **Completed (self-reported)**; permissions, token constraints and detection results not independently audited | [Technical](reports/2026-11-09-checkpoint-05-technical.md) · [Executive](reports/2026-11-09-checkpoint-05-executive.md) |
-| **06 — Escalation & Persistence** | Reported app-consent abuse, service principal credentials, privileged group/PIM escalation, separate privileged identity, app ownership and group membership changes | **Completed (self-reported)**; terminal outputs and audit evidence not independently reviewed; federation trust abuse not claimed | [Technical](reports/2026-11-12-checkpoint-06-technical.md) · [Executive](reports/2026-11-12-checkpoint-06-executive.md) |
-| **07 — Identity Governance** | Configured joiner/mover/leaver workflows, an IT support access package and an IT Ops privileged-group access review | **Configured; partially validated:** joiner task failure, leaver tasks completed but overall run in progress, package/review untested | [Technical](reports/2026-11-13-checkpoint-07-technical.md) · [Executive](reports/2026-11-13-checkpoint-07-executive.md) |
+| **04 — Recon & Initial Access** | Seeded 10 synthetic identities; examined unauthenticated tenant discovery, password spraying and a fictional leaked-credential/credential-stuffing scenario | **Exercises documented:** exact login outcomes and defender detections not independently validated | [Technical](reports/2026-11-08-checkpoint-04-technical.md) |
+| **05 — Post-Exploitation** | Used ROADrecon for authenticated enumeration; simulated device-code phishing; reported bearer-token reuse for scoped Graph access | **Completed (self-reported)**; permissions, token constraints and detection results not independently audited | [Technical](reports/2026-11-09-checkpoint-05-technical.md) |
+| **06 — Escalation & Persistence** | Reported app-consent abuse, service principal credentials, privileged group/PIM escalation, separate privileged identity, app ownership and group membership changes | **Completed (self-reported)**; terminal outputs and audit evidence not independently reviewed; federation trust abuse not claimed | [Technical](reports/2026-11-12-checkpoint-06-technical.md) |
+| **07 — Identity Governance** | Configured joiner/mover/leaver workflows, an IT support access package and an IT Ops privileged-group access review | **Configured; partially validated:** joiner task failure, leaver tasks completed but overall run in progress, package/review untested | [Technical](reports/2026-11-13-checkpoint-07-technical.md) |
 | **08–12 — Defense & Enterprise Identity** | Zero Trust, non-human identities, hybrid AD, Okta, governance wrap-up | Not yet documented | — |
 | **13 — Capstone & Incident Response** | Final investigation, findings, remediation and reporting | Not yet documented | — |
 
-**Publishing note:** The Checkpoint 7 reports and images were prepared separately and must be uploaded to the paths shown below; their relative links will work once those files are in this repository. Checkpoints 2–6 reports are already present on GitHub.
+**Evidence note:** All six Checkpoint 7 screenshots are supplied in this replacement. The seven original Checkpoint 2 screenshots must be restored from the existing GitHub repository before publishing; see the enclosed setup guide. This preserves the original evidence rather than fabricating images.
 
 ## Key results and findings
 
@@ -94,7 +94,6 @@ This checkpoint moved from offensive testing toward preventing and governing exc
 **Notable finding:** A configured workflow does not prove successful onboarding or offboarding. The joiner failure is a documented engineering issue to investigate, not something to hide in a portfolio. The access package and access review were configured, but their full effectiveness remains unproven.
 
 - [Checkpoint 7 technical governance report](reports/2026-11-13-checkpoint-07-technical.md)
-- [Checkpoint 7 executive update](reports/2026-11-13-checkpoint-07-executive.md)
 - [Checkpoint 7 screenshots](evidence/checkpoint-07/)
 
 ## Repository organization
@@ -106,21 +105,25 @@ identity-recon-security-lab/
 ├── architecture/
 │   └── identity-monitoring.md
 ├── reports/
-│   ├── 2026-11-08-checkpoint-02-{technical,ciso}.md
+│   ├── 2026-11-08-checkpoint-02-technical.md
 │   ├── 2026-11-08-checkpoint-03-technical.md
-│   ├── 2026-11-08-checkpoint-04-{technical,executive}.md
-│   ├── 2026-11-09-checkpoint-05-{technical,executive}.md
-│   ├── 2026-11-12-checkpoint-06-{technical,executive}.md
-│   └── 2026-11-13-checkpoint-07-{technical,executive}.md  # upload pending
+│   ├── 2026-11-08-checkpoint-04-technical.md
+│   ├── 2026-11-09-checkpoint-05-technical.md
+│   ├── 2026-11-12-checkpoint-06-technical.md
+│   └── 2026-11-13-checkpoint-07-technical.md
 ├── evidence/
 │   ├── checkpoint-02/  # deployed monitoring and KQL evidence
-│   └── checkpoint-07/  # six governance images; upload pending
+│   └── checkpoint-07/  # six governance images
 └── queries/
     ├── validate-signins.kql
     └── validate-audits.kql
 ```
 
 Only the Checkpoint 2 queries are included; no additional KQL files were requested for the subsequent assessment reports.
+
+## Technical-only reporting standard
+
+Each completed checkpoint is documented in **one technical report** containing the objective, authorized environment, implementation, observed test results, security findings, remediation, evidence, and limitations. A brief summary can appear inside the technical report; separate CISO/executive files are not maintained.
 
 ## Next engineering priorities
 

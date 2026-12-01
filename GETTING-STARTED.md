@@ -1,28 +1,35 @@
-# Maintain this Identity Recon portfolio
+# Maintaining the Identity Recon IAM portfolio
 
-This repository is already published to GitHub. Keep it focused on engineering outcomes, evidence, risks, and decisions—not copied course instructions.
+This portfolio documents technical engineering outcomes from an authorized Microsoft Entra training tenant. Keep the reports factual and evidence-driven rather than reproducing course material.
 
-## Document each milestone
+## Documentation standard
 
-1. Add a concise implementation report under `reports/`.
-2. Save useful redacted screenshots under `evidence/checkpoint-XX/` and link them from the report.
-3. Add reusable KQL and other safe artifacts under `queries/`.
-4. Update the progress table in the root `README.md`.
-5. Create CISO-style executive summaries for major findings or decisions, not every minor exercise.
+1. Add **one technical report** per checkpoint under `reports/`.
+2. Include objectives, environment, engineering implementation, observations, test results, risk, remediation and lessons learned.
+3. Save only meaningful, sanitized screenshots under `evidence/checkpoint-XX/`.
+4. Retain safe, reusable technical artifacts in `queries/` where appropriate.
+5. Update the checkpoint progress table in the root `README.md`.
+6. Do not maintain separate CISO or executive-report files.
 
-## Current milestone
+## Current progress
 
-Checkpoint 2 — Range Setup: [Technical report](reports/2026-11-08-checkpoint-02-technical.md), [Executive update](reports/2026-11-08-checkpoint-02-ciso.md), [Evidence](evidence/checkpoint-02/).
+Checkpoints **2–7** are documented. Checkpoint 8 (Zero Trust & Defense) is next. See the [technical reports](reports/) and the [governance evidence](evidence/checkpoint-07/).
 
-November 8, 2026 validation screenshots show 122 sign-in events and 29 audit events in the queried 24-hour window. Complete log coverage and Sentinel detection rules remain untested.
+Checkpoint 2 historically showed **122 sign-in** and **29 audit** events in its sampled 24-hour query window. Checkpoint 7 screenshots show that some configured governance workflows require follow-up validation. Neither observation is a claim of production security assurance.
 
-## Apply future changes from a local clone
+## Before uploading
+
+Restore the seven existing Checkpoint 2 screenshots using the helper script provided alongside this folder, or copy them from the original repository. Review all artifacts for tenant identifiers, tokens, secrets, and sensitive information.
+
+If replacing an existing repository, delete obsolete CISO/executive reports from GitHub; uploading new files does **not** delete old ones.
+
+## From a local Git checkout
 
 ```bash
 git status
-git add README.md reports/ architecture/ evidence/ queries/
-git commit -m "docs: add IAM milestone evidence"
+git add -A
+git commit -m "docs: consolidate Identity Recon into technical reports through checkpoint 7"
 git push origin main
 ```
 
-Inspect `git status` and review all files for secrets, credentials, and unredacted identifiers before committing. Changes can also be made using GitHub's web editor.
+Check `git status` before committing, particularly deletions, and confirm you are on the correct repository/branch.
